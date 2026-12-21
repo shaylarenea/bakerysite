@@ -1,0 +1,1336 @@
+/* =====================================================
+   1. GOOGLE FONTS
+   Imports the fonts used throughout the bakery website.
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+
+/* =====================================================
+   2. ROOT VARIABLES / WEBSITE THEME
+   Central location for changing colors, fonts and shadows.
+===================================================== */
+
+:root {
+  --cream: #fff8ef;       /* Main warm cream background */
+  --paper: #fffdf9;       /* White/off-white card background */
+  --ink: #30231f;         /* Main dark brown text */
+  --muted: #796a62;       /* Secondary paragraph text */
+  --berry: #a83e5b;        /* Primary berry brand color */
+  --berry-dark: #842b46;   /* Darker berry for hover effects */
+  --peach: #f4b49c;        /* Soft peach accent */
+  --butter: #f4d982;       /* Butter yellow accent */
+  --sage: #9ba88b;         /* Muted green accent */
+  --line: #eadfd4;         /* Borders and dividers */
+  --shadow: 0 18px 50px rgba(75,43,32,.11); /* Soft card shadow */
+
+  --serif: 'Playfair Display', Georgia, serif; /* Decorative headings */
+  --sans: 'DM Sans', Arial, sans-serif;         /* Main website font */
+}
+
+
+/* =====================================================
+   3. GLOBAL RESET AND BASE STYLES
+   Establishes consistent spacing and typography.
+===================================================== */
+
+* {
+  box-sizing: border-box; /* Includes padding and borders in element width */
+}
+
+html {
+  scroll-behavior: smooth; /* Makes navigation scrolling smooth */
+}
+
+body {
+  margin: 0; /* Removes default browser margin */
+  background: var(--cream); /* Sets the main page background */
+  color: var(--ink); /* Sets default text color */
+  font-family: var(--sans); /* Applies the main website font */
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit; /* Makes form controls use the website font */
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent; /* Removes mobile tap highlight */
+}
+
+a {
+  color: inherit; /* Makes links inherit surrounding text color */
+  text-decoration: none; /* Removes default link underline */
+}
+
+
+/* =====================================================
+   4. ANNOUNCEMENT BAR
+   Small promotional message at the top of the website.
+===================================================== */
+
+.announcement {
+  background: var(--berry-dark); /* Dark berry background */
+  color: white; /* White announcement text */
+  text-align: center; /* Centers the message */
+  padding: 10px 16px; /* Adds space around the message */
+  font-size: .76rem; /* Sets a small text size */
+  letter-spacing: .11em; /* Adds spacing between letters */
+  text-transform: uppercase; /* Converts text to uppercase */
+}
+
+
+/* =====================================================
+   5. WEBSITE HEADER AND NAVIGATION
+   Controls the logo, navigation links and shopping bag.
+===================================================== */
+
+.site-header {
+  position: sticky; /* Keeps navigation visible while scrolling */
+  top: 0; /* Positions the header at the top */
+  z-index: 20; /* Keeps header above regular page content */
+  background: rgba(255,248,239,.94); /* Slightly transparent cream background */
+  backdrop-filter: blur(14px); /* Adds a blurred glass effect */
+  border-bottom: 1px solid rgba(234,223,212,.8); /* Adds a subtle bottom border */
+}
+
+.nav-wrap {
+  max-width: 1200px; /* Limits navigation width */
+  margin: auto; /* Centers navigation */
+  padding: 17px 28px; /* Adds internal spacing */
+  display: flex; /* Places navigation items in a row */
+  align-items: center; /* Vertically aligns navigation items */
+  justify-content: space-between; /* Spreads items across the header */
+  gap: 22px; /* Adds spacing between navigation elements */
+}
+
+.brand {
+  display: flex; /* Places logo and text side by side */
+  align-items: center; /* Vertically centers brand elements */
+  gap: 11px; /* Adds space between logo and brand name */
+  min-width: 210px; /* Prevents brand area from becoming too narrow */
+}
+
+.brand-mark {
+  width: 42px; /* Sets logo width */
+  height: 42px; /* Sets logo height */
+  border-radius: 50%; /* Creates a circular logo */
+  display: grid; /* Enables grid alignment */
+  place-items: center; /* Centers logo content */
+  background: var(--butter); /* Applies yellow logo background */
+  font-size: 22px; /* Sets logo icon size */
+}
+
+.brand-name {
+  font: 700 1.22rem var(--serif); /* Styles bakery name */
+  line-height: 1.05; /* Controls spacing between brand text lines */
+}
+
+.brand-name small {
+  display: block; /* Places subtitle below brand name */
+  font: 600 .59rem var(--sans); /* Sets subtitle font and weight */
+  letter-spacing: .2em; /* Adds letter spacing */
+  text-transform: uppercase; /* Converts subtitle to uppercase */
+  color: var(--berry); /* Applies berry accent color */
+  margin-top: 5px; /* Adds space above subtitle */
+}
+
+.nav-links {
+  display: flex; /* Places navigation links in a row */
+  align-items: center; /* Vertically centers links */
+  gap: 29px; /* Adds space between links */
+  font-size: .88rem; /* Sets navigation text size */
+  font-weight: 600; /* Makes navigation text semibold */
+}
+
+.nav-links a {
+  transition: color .2s; /* Smoothly animates link color changes */
+}
+
+.nav-links a:hover {
+  color: var(--berry); /* Changes link color when hovered */
+}
+
+.nav-actions {
+  display: flex; /* Places action buttons side by side */
+  align-items: center; /* Vertically centers action buttons */
+  gap: 10px; /* Adds space between buttons */
+}
+
+.bag-button,
+.menu-toggle {
+  border: 1px solid var(--line); /* Adds a subtle button border */
+  background: var(--paper); /* Applies off-white button background */
+  color: var(--ink); /* Sets button text color */
+  border-radius: 999px; /* Creates rounded pill-shaped buttons */
+  padding: 11px 16px; /* Adds internal button spacing */
+  cursor: pointer; /* Displays pointer cursor */
+  font-weight: 700; /* Makes button text bold */
+}
+
+.bag-button span {
+  display: inline-grid; /* Enables centered count alignment */
+  place-items: center; /* Centers shopping cart count */
+  background: var(--berry); /* Applies berry count background */
+  color: white; /* Makes count text white */
+  width: 21px; /* Sets count circle width */
+  height: 21px; /* Sets count circle height */
+  border-radius: 50%; /* Creates circular count badge */
+  font-size: .7rem; /* Sets count text size */
+  margin-left: 5px; /* Adds space before count badge */
+}
+
+.menu-toggle {
+  display: none; /* Hides mobile menu button on desktop */
+}
+
+
+/* =====================================================
+   6. HERO SECTION
+   Main introductory section with heading and large image.
+===================================================== */
+
+.hero {
+  max-width: 1200px; /* Limits hero section width */
+  margin: 0 auto; /* Centers hero section */
+  padding: 56px 28px 70px; /* Adds top, side and bottom spacing */
+  display: grid; /* Creates a grid layout */
+  grid-template-columns: .92fr 1.08fr; /* Creates text and image columns */
+  gap: 45px; /* Adds space between columns */
+  align-items: center; /* Vertically centers both columns */
+}
+
+.eyebrow {
+  display: inline-flex; /* Aligns label and decorative line */
+  align-items: center; /* Vertically centers label */
+  gap: 9px; /* Adds space between label and line */
+  color: var(--berry); /* Applies berry accent color */
+  font-size: .72rem; /* Sets small label text */
+  letter-spacing: .18em; /* Adds letter spacing */
+  text-transform: uppercase; /* Converts label to uppercase */
+  font-weight: 700; /* Makes label bold */
+}
+
+.eyebrow:before {
+  content: ""; /* Creates decorative line */
+  width: 27px; /* Sets line width */
+  height: 1px; /* Sets line thickness */
+  background: currentColor; /* Uses the label's current text color */
+}
+
+.hero h1 {
+  font: 700 clamp(3.3rem,6.2vw,6.4rem)/.98 var(--serif); /* Responsive hero heading */
+  letter-spacing: -.055em; /* Tightens heading letters */
+  margin: 18px 0 20px; /* Adds spacing around heading */
+  max-width: 590px; /* Limits heading width */
+}
+
+.hero h1 em {
+  color: var(--berry); /* Highlights emphasized heading text */
+  font-weight: 600; /* Sets emphasized text weight */
+}
+
+.hero-copy {
+  font-size: 1.04rem; /* Sets paragraph text size */
+  line-height: 1.8; /* Improves paragraph readability */
+  color: var(--muted); /* Uses muted paragraph color */
+  max-width: 460px; /* Limits paragraph width */
+}
+
+.hero-actions {
+  display: flex; /* Places hero buttons in a row */
+  gap: 12px; /* Adds space between buttons */
+  flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
+  margin-top: 30px; /* Adds space above buttons */
+}
+
+.button {
+  border: 0; /* Removes default button border */
+  border-radius: 999px; /* Creates pill-shaped button */
+  padding: 14px 22px; /* Adds internal button spacing */
+  background: var(--berry); /* Applies primary button color */
+  color: white; /* Makes button text white */
+  font-weight: 700; /* Makes button text bold */
+  cursor: pointer; /* Displays pointer cursor */
+  display: inline-flex; /* Aligns button content horizontally */
+  align-items: center; /* Vertically centers button content */
+  justify-content: center; /* Horizontally centers button content */
+  gap: 9px; /* Adds space between button icon and text */
+  transition: transform .2s, background .2s; /* Animates hover changes */
+}
+
+.button:hover {
+  transform: translateY(-2px); /* Moves button slightly upward */
+  background: var(--berry-dark); /* Darkens button on hover */
+}
+
+.button.secondary {
+  background: transparent; /* Removes solid background */
+  border: 1px solid var(--ink); /* Adds dark outline */
+  color: var(--ink); /* Applies dark button text */
+}
+
+.button.secondary:hover {
+  background: white; /* Adds white background on hover */
+}
+
+.hero-note {
+  margin-top: 25px; /* Adds spacing above note */
+  display: flex; /* Places note elements in a row */
+  align-items: center; /* Vertically centers note elements */
+  gap: 12px; /* Adds spacing between note elements */
+  color: var(--muted); /* Applies muted text color */
+  font-size: .8rem; /* Sets note text size */
+}
+
+.avatar-stack {
+  display: flex; /* Places avatar circles side by side */
+}
+
+.avatar-stack span {
+  width: 29px; /* Sets avatar width */
+  height: 29px; /* Sets avatar height */
+  border: 2px solid var(--cream); /* Adds border around avatars */
+  border-radius: 50%; /* Creates circular avatars */
+  display: grid; /* Enables grid alignment */
+  place-items: center; /* Centers avatar content */
+  background: var(--peach); /* Applies default avatar background */
+  margin-left: -7px; /* Overlaps avatar circles */
+  font-size: .8rem; /* Sets avatar icon size */
+}
+
+.avatar-stack span:first-child {
+  margin-left: 0; /* Removes overlap from first avatar */
+  background: var(--sage); /* Changes first avatar background */
+}
+
+.avatar-stack span:last-child {
+  background: var(--butter); /* Changes last avatar background */
+}
+
+.hero-visual {
+  position: relative; /* Creates positioning context for image overlays */
+  min-height: 510px; /* Sets minimum image area height */
+}
+
+.hero-photo {
+  position: absolute; /* Allows image to fill the hero visual */
+  inset: 0 8% 5% 0; /* Sets image position inside its container */
+  border-radius: 48% 48% 22px 22px; /* Creates decorative image shape */
+  overflow: hidden; /* Hides image overflow */
+  background: #ead0bd; /* Provides fallback image background */
+}
+
+.hero-photo img {
+  width: 100%; /* Makes image fill container width */
+  height: 100%; /* Makes image fill container height */
+  object-fit: cover; /* Crops image without distorting it */
+  display: block; /* Removes inline image spacing */
+}
+
+.hero-sticker {
+  position: absolute; /* Positions sticker over hero image */
+  right: 0; /* Aligns sticker to right side */
+  top: 11%; /* Positions sticker from top */
+  width: 135px; /* Sets sticker width */
+  height: 135px; /* Sets sticker height */
+  border-radius: 50%; /* Creates circular sticker */
+  background: var(--butter); /* Applies yellow background */
+  display: grid; /* Enables centered content */
+  place-items: center; /* Centers sticker text */
+  text-align: center; /* Centers text horizontally */
+  font: 700 1rem var(--serif); /* Styles sticker text */
+  transform: rotate(9deg); /* Rotates sticker slightly */
+  box-shadow: var(--shadow); /* Adds sticker shadow */
+  padding: 17px; /* Adds internal spacing */
+}
+
+.hero-caption {
+  position: absolute; /* Positions caption over image area */
+  left: -18px; /* Extends caption slightly to left */
+  bottom: 0; /* Aligns caption to bottom */
+  background: var(--paper); /* Applies off-white background */
+  border-radius: 15px; /* Rounds caption corners */
+  padding: 15px 19px; /* Adds caption spacing */
+  box-shadow: var(--shadow); /* Adds caption shadow */
+  font-size: .82rem; /* Sets caption text size */
+}
+
+.hero-caption strong {
+  display: block; /* Places bold text on its own line */
+  font: 700 1.15rem var(--serif); /* Styles caption heading */
+  margin-bottom: 4px; /* Adds spacing below heading */
+}
+
+
+/* =====================================================
+   7. PROMOTIONAL MARQUEE
+   Decorative horizontal strip with bakery messages.
+===================================================== */
+
+.marquee {
+  overflow: hidden; /* Hides content outside marquee */
+  background: var(--butter); /* Applies yellow background */
+  padding: 13px 0; /* Adds vertical spacing */
+  color: #4c3929; /* Sets dark brown text */
+  font: 600 .78rem var(--sans); /* Styles marquee text */
+  letter-spacing: .15em; /* Adds letter spacing */
+  text-transform: uppercase; /* Converts text to uppercase */
+  white-space: nowrap; /* Prevents text wrapping */
+}
+
+.marquee-track {
+  display: flex; /* Places marquee items horizontally */
+  justify-content: space-around; /* Distributes items evenly */
+  gap: 35px; /* Adds spacing between items */
+  min-width: 800px; /* Maintains minimum marquee width */
+}
+
+.marquee span {
+  display: flex; /* Aligns marquee content horizontally */
+  align-items: center; /* Vertically centers content */
+  gap: 28px; /* Adds space between content elements */
+}
+
+.marquee b {
+  font-size: 1.1rem; /* Enlarges decorative symbols */
+  color: var(--berry); /* Applies berry accent color */
+}
+
+
+/* =====================================================
+   8. GENERAL CONTENT SECTIONS
+   Reusable layout and heading styles.
+===================================================== */
+
+.section {
+  max-width: 1200px; /* Limits section width */
+  margin: auto; /* Centers section */
+  padding: 86px 28px; /* Adds internal spacing */
+}
+
+.section-heading {
+  text-align: center; /* Centers section heading content */
+  max-width: 650px; /* Limits heading width */
+  margin: 0 auto 38px; /* Centers heading and adds bottom spacing */
+}
+
+.section-heading .eyebrow {
+  justify-content: center; /* Centers eyebrow label */
+}
+
+.section-heading h2 {
+  font: 700 clamp(2.3rem,4vw,3.7rem)/1.08 var(--serif); /* Responsive section heading */
+  letter-spacing: -.035em; /* Tightens heading letters */
+  margin: 13px 0; /* Adds vertical heading spacing */
+}
+
+.section-heading p {
+  color: var(--muted); /* Applies muted paragraph color */
+  line-height: 1.7; /* Improves paragraph readability */
+  margin: 0; /* Removes default paragraph margin */
+}
+
+
+/* =====================================================
+   9. MENU AND PRODUCT CARDS
+   Controls product categories, product grid and buttons.
+===================================================== */
+
+.menu-section {
+  background: var(--paper); /* Gives menu section off-white background */
+  max-width: none; /* Allows section to span full width */
+}
+
+.menu-inner {
+  max-width: 1200px; /* Limits inner menu content */
+  margin: auto; /* Centers menu content */
+}
+
+.category-tabs {
+  display: flex; /* Places category buttons horizontally */
+  justify-content: center; /* Centers category buttons */
+  gap: 9px; /* Adds space between category buttons */
+  flex-wrap: wrap; /* Allows tabs to wrap on smaller screens */
+  margin: 0 0 30px; /* Adds space below category tabs */
+}
+
+.category-tab {
+  border: 1px solid var(--line); /* Adds tab outline */
+  border-radius: 999px; /* Creates rounded tab shape */
+  background: transparent; /* Keeps inactive tabs transparent */
+  padding: 10px 17px; /* Adds internal tab spacing */
+  color: var(--muted); /* Sets inactive tab text color */
+  font-weight: 600; /* Makes tab text semibold */
+  cursor: pointer; /* Displays pointer cursor */
+}
+
+.category-tab.active,
+.category-tab:hover {
+  background: var(--ink); /* Darkens selected or hovered tab */
+  border-color: var(--ink); /* Matches border to background */
+  color: white; /* Makes selected tab text white */
+}
+
+.product-grid {
+  display: grid; /* Creates product grid */
+  grid-template-columns: repeat(4,1fr); /* Creates four equal columns */
+  gap: 22px; /* Adds space between product cards */
+}
+
+.product-card {
+  background: white; /* Applies white card background */
+  border: 1px solid var(--line); /* Adds card border */
+  border-radius: 18px; /* Rounds card corners */
+  overflow: hidden; /* Clips content to rounded corners */
+  transition: transform .25s, box-shadow .25s; /* Animates card hover effects */
+}
+
+.product-card:hover {
+  transform: translateY(-5px); /* Lifts card slightly */
+  box-shadow: var(--shadow); /* Adds shadow on hover */
+}
+
+.product-image {
+  height: 215px; /* Sets product image height */
+  position: relative; /* Allows product tag positioning */
+  overflow: hidden; /* Hides image overflow */
+  background: #f1e5d9; /* Provides image placeholder background */
+}
+
+.product-image img {
+  width: 100%; /* Fills image container width */
+  height: 100%; /* Fills image container height */
+  object-fit: cover; /* Crops image proportionally */
+  transition: transform .5s; /* Animates image zoom */
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05); /* Slightly enlarges image on hover */
+}
+
+.product-tag {
+  position: absolute; /* Places tag over product image */
+  top: 13px; /* Positions tag from top */
+  left: 13px; /* Positions tag from left */
+  background: var(--cream); /* Applies cream tag background */
+  border-radius: 999px; /* Creates pill-shaped tag */
+  padding: 6px 10px; /* Adds tag spacing */
+  font-size: .65rem; /* Sets tag text size */
+  font-weight: 700; /* Makes tag text bold */
+  letter-spacing: .08em; /* Adds letter spacing */
+  text-transform: uppercase; /* Converts tag to uppercase */
+}
+
+.product-info {
+  padding: 17px; /* Adds spacing inside product information area */
+}
+
+.product-title-row {
+  display: flex; /* Places title and price side by side */
+  justify-content: space-between; /* Separates title and price */
+  gap: 10px; /* Adds space between title and price */
+  align-items: start; /* Aligns content to top */
+}
+
+.product-info h3 {
+  font: 700 1.2rem var(--serif); /* Styles product title */
+  margin: 0; /* Removes default heading margin */
+}
+
+.price {
+  font-weight: 700; /* Makes product price bold */
+  color: var(--berry); /* Applies berry price color */
+  white-space: nowrap; /* Prevents price from wrapping */
+}
+
+.product-info p {
+  color: var(--muted); /* Applies muted description color */
+  font-size: .82rem; /* Sets description text size */
+  line-height: 1.55; /* Improves description readability */
+  min-height: 39px; /* Keeps product cards consistent in height */
+  margin: 9px 0 15px; /* Adds spacing around description */
+}
+
+.add-button {
+  width: 100%; /* Makes add button fill card width */
+  border: 1px solid var(--line); /* Adds button outline */
+  border-radius: 999px; /* Creates pill-shaped button */
+  padding: 10px; /* Adds button spacing */
+  background: transparent; /* Keeps button background transparent */
+  font-weight: 700; /* Makes button text bold */
+  cursor: pointer; /* Displays pointer cursor */
+  color: var(--ink); /* Applies dark text color */
+}
+
+.add-button:hover {
+  background: var(--berry); /* Applies berry background on hover */
+  border-color: var(--berry); /* Matches border to hover background */
+  color: white; /* Changes hover text to white */
+}
+
+
+/* =====================================================
+   10. BAKERY STORY SECTION
+   Image and text layout introducing the bakery.
+===================================================== */
+
+.story-band {
+  display: grid; /* Creates two-column story layout */
+  grid-template-columns: 1fr 1fr; /* Creates equal image and text columns */
+  background: #f1e5d9; /* Applies warm background */
+  max-width: 1200px; /* Limits story section width */
+  margin: 85px auto; /* Centers section and adds vertical spacing */
+  border-radius: 25px; /* Rounds section corners */
+  overflow: hidden; /* Clips image to rounded corners */
+}
+
+.story-image {
+  min-height: 390px; /* Sets minimum story image height */
+}
+
+.story-image img {
+  width: 100%; /* Fills image width */
+  height: 100%; /* Fills image height */
+  object-fit: cover; /* Crops image proportionally */
+  display: block; /* Removes inline image spacing */
+}
+
+.story-copy {
+  padding: 55px; /* Adds spacing around story text */
+  align-self: center; /* Vertically centers story text */
+}
+
+.story-copy h2 {
+  font: 700 clamp(2.2rem,4vw,3.5rem)/1.05 var(--serif); /* Styles story heading */
+  margin: 15px 0; /* Adds heading spacing */
+}
+
+.story-copy p {
+  color: var(--muted); /* Applies muted paragraph color */
+  line-height: 1.8; /* Improves paragraph readability */
+}
+
+
+/* =====================================================
+   11. GALLERY AND SLIDESHOW
+   Controls the large photo slideshow and navigation.
+===================================================== */
+
+.gallery-section {
+  background: #30231f; /* Applies dark brown gallery background */
+  color: white; /* Makes gallery text white */
+  max-width: none; /* Allows gallery to span full width */
+}
+
+.gallery-inner {
+  max-width: 1200px; /* Limits gallery content width */
+  margin: auto; /* Centers gallery content */
+}
+
+.gallery-section .section-heading p {
+  color: #d4c5bc; /* Lightens gallery description text */
+}
+
+.gallery-stage {
+  position: relative; /* Allows overlay positioning */
+  max-width: 980px; /* Limits slideshow width */
+  margin: auto; /* Centers slideshow */
+  border-radius: 22px; /* Rounds slideshow corners */
+  overflow: hidden; /* Clips slideshow content */
+  height: 470px; /* Sets slideshow height */
+  background: #59443a; /* Provides fallback background */
+}
+
+.gallery-stage img {
+  width: 100%; /* Makes slideshow image fill width */
+  height: 100%; /* Makes slideshow image fill height */
+  object-fit: cover; /* Crops image proportionally */
+  display: block; /* Removes inline image spacing */
+  transition: opacity .35s; /* Fades image transitions */
+}
+
+.gallery-overlay {
+  position: absolute; /* Positions caption over slideshow */
+  inset: auto 0 0; /* Anchors overlay to bottom */
+  padding: 65px 30px 25px; /* Adds caption spacing */
+  background: linear-gradient(transparent,rgba(25,15,12,.78)); /* Adds dark gradient behind text */
+  display: flex; /* Places caption and controls in a row */
+  justify-content: space-between; /* Separates caption and controls */
+  align-items: end; /* Aligns content to bottom */
+  gap: 20px; /* Adds space between elements */
+}
+
+.gallery-overlay h3 {
+  font: 700 2rem var(--serif); /* Styles slideshow title */
+  margin: 0 0 5px; /* Adds small spacing below title */
+}
+
+.gallery-overlay p {
+  margin: 0; /* Removes default paragraph margin */
+  color: #f2e6df; /* Applies soft light caption color */
+  font-size: .85rem; /* Sets caption text size */
+}
+
+.gallery-controls {
+  display: flex; /* Places slideshow controls horizontally */
+  gap: 9px; /* Adds space between controls */
+}
+
+.circle-button {
+  width: 43px; /* Sets control button width */
+  height: 43px; /* Sets control button height */
+  border-radius: 50%; /* Creates circular controls */
+  border: 1px solid rgba(255,255,255,.65); /* Adds light button outline */
+  background: rgba(255,255,255,.13); /* Applies translucent background */
+  color: white; /* Makes control symbols white */
+  font-size: 1.2rem; /* Sets control symbol size */
+  cursor: pointer; /* Displays pointer cursor */
+}
+
+.circle-button:hover {
+  background: white; /* Changes control background on hover */
+  color: var(--ink); /* Changes control symbol to dark */
+}
+
+.gallery-dots {
+  display: flex; /* Places slideshow dots horizontally */
+  justify-content: center; /* Centers slideshow dots */
+  gap: 7px; /* Adds space between dots */
+  margin-top: 18px; /* Adds spacing above dots */
+}
+
+.gallery-dot {
+  width: 7px; /* Sets inactive dot width */
+  height: 7px; /* Sets inactive dot height */
+  border-radius: 50%; /* Creates circular dots */
+  border: 0; /* Removes default border */
+  background: #806c61; /* Applies inactive dot color */
+  padding: 0; /* Removes internal spacing */
+  cursor: pointer; /* Makes dots clickable */
+}
+
+.gallery-dot.active {
+  width: 24px; /* Enlarges active dot */
+  border-radius: 10px; /* Creates pill-shaped active dot */
+  background: var(--butter); /* Highlights active dot */
+}
+
+
+/* =====================================================
+   12. BAKERY BENEFITS / PERKS
+   Three-column section highlighting bakery features.
+===================================================== */
+
+.perks {
+  display: grid; /* Creates benefits grid */
+  grid-template-columns: repeat(3,1fr); /* Creates three equal columns */
+  gap: 18px; /* Adds space between benefit cards */
+  margin-top: 10px; /* Adds space above benefit cards */
+}
+
+.perk {
+  padding: 25px; /* Adds internal card spacing */
+  border: 1px solid var(--line); /* Adds card border */
+  border-radius: 17px; /* Rounds card corners */
+  background: rgba(255,255,255,.55); /* Applies translucent white background */
+  text-align: center; /* Centers benefit content */
+}
+
+.perk-icon {
+  font-size: 1.7rem; /* Enlarges benefit icon */
+}
+
+.perk h3 {
+  font: 700 1.15rem var(--serif); /* Styles benefit heading */
+  margin: 10px 0 6px; /* Adds heading spacing */
+}
+
+.perk p {
+  color: var(--muted); /* Applies muted paragraph color */
+  font-size: .82rem; /* Sets paragraph size */
+  line-height: 1.6; /* Improves paragraph readability */
+  margin: 0; /* Removes default paragraph margin */
+}
+
+
+/* =====================================================
+   13. NEWSLETTER SECTION
+   Styles the email subscription area.
+===================================================== */
+
+.newsletter {
+  background: var(--peach); /* Applies peach background */
+  padding: 55px 25px; /* Adds internal section spacing */
+  text-align: center; /* Centers newsletter content */
+}
+
+.newsletter h2 {
+  font: 700 2.5rem var(--serif); /* Styles newsletter heading */
+  margin: 0 0 8px; /* Adds spacing below heading */
+}
+
+.newsletter p {
+  color: #624c43; /* Applies dark brown paragraph color */
+  margin: 0 0 20px; /* Adds spacing below paragraph */
+}
+
+.newsletter-form {
+  display: flex; /* Places email field and button in a row */
+  max-width: 440px; /* Limits form width */
+  margin: auto; /* Centers form */
+  gap: 8px; /* Adds space between field and button */
+}
+
+.newsletter-form input {
+  min-width: 0; /* Allows input to shrink inside flex layout */
+  flex: 1; /* Makes input fill available width */
+  border: 1px solid rgba(48,35,31,.18); /* Adds subtle input border */
+  border-radius: 999px; /* Creates rounded input field */
+  padding: 13px 17px; /* Adds internal input spacing */
+  background: white; /* Applies white input background */
+  outline: none; /* Removes default browser outline */
+}
+
+.newsletter-form button {
+  border: 0; /* Removes button border */
+  border-radius: 999px; /* Creates rounded button */
+  padding: 0 20px; /* Adds horizontal button spacing */
+  background: var(--ink); /* Applies dark button background */
+  color: white; /* Makes button text white */
+  font-weight: 700; /* Makes button text bold */
+  cursor: pointer; /* Displays pointer cursor */
+}
+
+
+/* =====================================================
+   14. FOOTER
+   Styles the bottom area of the bakery website.
+===================================================== */
+
+footer {
+  background: #241a17; /* Applies dark footer background */
+  color: #f8eee6; /* Sets footer text color */
+  padding: 42px 28px 25px; /* Adds footer spacing */
+}
+
+.footer-inner {
+  max-width: 1200px; /* Limits footer content width */
+  margin: auto; /* Centers footer content */
+  display: flex; /* Places footer columns in a row */
+  justify-content: space-between; /* Separates footer content */
+  gap: 30px; /* Adds spacing between columns */
+  flex-wrap: wrap; /* Allows columns to wrap */
+}
+
+.footer-brand {
+  font: 700 1.45rem var(--serif); /* Styles footer brand name */
+}
+
+footer p,
+footer a {
+  color: #c9b8ad; /* Applies muted footer text color */
+  font-size: .82rem; /* Sets footer text size */
+  line-height: 1.7; /* Improves footer readability */
+}
+
+.footer-links {
+  display: flex; /* Places footer links horizontally */
+  gap: 20px; /* Adds space between footer links */
+  flex-wrap: wrap; /* Allows links to wrap */
+}
+
+.copyright {
+  max-width: 1200px; /* Limits copyright area width */
+  margin: 25px auto 0; /* Centers copyright and adds top spacing */
+  border-top: 1px solid #51413a; /* Adds divider above copyright */
+  padding-top: 17px; /* Adds spacing above copyright text */
+  color: #a9968b; /* Applies muted copyright color */
+  font-size: .72rem; /* Sets small copyright text */
+}
+
+
+/* =====================================================
+   15. SHOPPING CART OVERLAY AND DRAWER
+   Controls the slide-out shopping cart.
+===================================================== */
+
+.overlay {
+  position: fixed; /* Covers the browser viewport */
+  inset: 0; /* Stretches overlay across the screen */
+  background: rgba(28,19,16,.52); /* Adds dark transparent backdrop */
+  z-index: 50; /* Places overlay above page content */
+  opacity: 0; /* Hides overlay initially */
+  pointer-events: none; /* Prevents interaction while hidden */
+  transition: opacity .25s; /* Animates overlay visibility */
+}
+
+.overlay.open {
+  opacity: 1; /* Makes overlay visible */
+  pointer-events: auto; /* Allows interaction with overlay */
+}
+
+.cart-drawer {
+  position: fixed; /* Keeps cart attached to viewport */
+  z-index: 60; /* Places cart above overlay */
+  right: 0; /* Aligns cart to right side */
+  top: 0; /* Aligns cart to top */
+  height: 100%; /* Makes cart full viewport height */
+  width: min(440px,100%); /* Limits width while supporting mobile screens */
+  background: var(--paper); /* Applies cart background */
+  transform: translateX(105%); /* Hides cart outside right edge */
+  transition: transform .3s; /* Animates cart sliding */
+  display: flex; /* Uses flex layout for cart content */
+  flex-direction: column; /* Stacks cart sections vertically */
+  box-shadow: -15px 0 50px rgba(0,0,0,.15); /* Adds shadow to cart */
+}
+
+.cart-drawer.open {
+  transform: translateX(0); /* Slides cart into view */
+}
+
+.drawer-head {
+  display: flex; /* Places heading and close button in a row */
+  justify-content: space-between; /* Separates heading and button */
+  align-items: center; /* Vertically centers header elements */
+  padding: 23px; /* Adds header spacing */
+  border-bottom: 1px solid var(--line); /* Adds bottom divider */
+}
+
+.drawer-head h2 {
+  font: 700 1.7rem var(--serif); /* Styles cart heading */
+  margin: 0; /* Removes default heading margin */
+}
+
+.close-button {
+  border: 0; /* Removes default border */
+  background: transparent; /* Removes background */
+  font-size: 1.6rem; /* Enlarges close symbol */
+  cursor: pointer; /* Displays pointer cursor */
+}
+
+.cart-items {
+  padding: 15px 23px; /* Adds cart item spacing */
+  overflow: auto; /* Allows cart items to scroll */
+  flex: 1; /* Fills available vertical space */
+}
+
+.empty-cart {
+  text-align: center; /* Centers empty cart message */
+  padding: 55px 15px; /* Adds empty state spacing */
+  color: var(--muted); /* Applies muted text color */
+}
+
+.empty-cart .empty-icon {
+  font-size: 3rem; /* Enlarges empty cart icon */
+}
+
+.cart-row {
+  display: grid; /* Creates cart item columns */
+  grid-template-columns: 72px 1fr auto; /* Creates image, details and price columns */
+  gap: 13px; /* Adds spacing between columns */
+  padding: 14px 0; /* Adds vertical item spacing */
+  border-bottom: 1px solid var(--line); /* Separates cart items */
+  align-items: center; /* Vertically centers cart item content */
+}
+
+.cart-row img {
+  width: 72px; /* Sets cart thumbnail width */
+  height: 72px; /* Sets cart thumbnail height */
+  border-radius: 12px; /* Rounds thumbnail corners */
+  object-fit: cover; /* Crops thumbnail proportionally */
+}
+
+.cart-row h4 {
+  margin: 0 0 5px; /* Adds spacing below product title */
+  font: 700 1rem var(--serif); /* Styles cart product title */
+}
+
+.cart-row small {
+  color: var(--muted); /* Applies muted supporting text */
+}
+
+.qty-controls {
+  display: flex; /* Places quantity controls horizontally */
+  align-items: center; /* Vertically centers controls */
+  gap: 9px; /* Adds spacing between controls */
+  margin-top: 8px; /* Adds space above controls */
+}
+
+.qty-controls button {
+  width: 25px; /* Sets quantity button width */
+  height: 25px; /* Sets quantity button height */
+  border: 1px solid var(--line); /* Adds button outline */
+  background: white; /* Applies white button background */
+  border-radius: 50%; /* Creates circular quantity buttons */
+  cursor: pointer; /* Displays pointer cursor */
+}
+
+.remove-button {
+  border: 0; /* Removes button border */
+  background: none; /* Removes button background */
+  color: var(--berry); /* Applies berry text color */
+  font-size: .75rem; /* Sets remove button text size */
+  cursor: pointer; /* Displays pointer cursor */
+  margin-top: 5px; /* Adds spacing above button */
+}
+
+.cart-foot {
+  padding: 20px 23px; /* Adds footer spacing */
+  border-top: 1px solid var(--line); /* Separates cart footer */
+}
+
+.subtotal {
+  display: flex; /* Places subtotal label and amount in a row */
+  justify-content: space-between; /* Separates label and amount */
+  font-weight: 700; /* Makes subtotal bold */
+  font-size: 1.05rem; /* Sets subtotal text size */
+  margin-bottom: 7px; /* Adds spacing below subtotal */
+}
+
+.cart-foot small {
+  display: block; /* Places note on its own line */
+  color: var(--muted); /* Applies muted note color */
+  font-size: .73rem; /* Sets note text size */
+  margin-bottom: 15px; /* Adds spacing below note */
+}
+
+.cart-foot .button {
+  width: 100%; /* Makes checkout button fill cart width */
+}
+
+
+/* =====================================================
+   16. CHECKOUT MODAL
+   Controls the checkout popup and form fields.
+===================================================== */
+
+.modal-wrap {
+  position: fixed; /* Covers the viewport */
+  inset: 0; /* Stretches modal wrapper across screen */
+  z-index: 80; /* Places modal above cart */
+  background: rgba(28,19,16,.62); /* Darkens background */
+  display: none; /* Hides modal by default */
+  place-items: center; /* Centers modal horizontally and vertically */
+  padding: 18px; /* Adds space around modal on small screens */
+}
+
+.modal-wrap.open {
+  display: grid; /* Displays and centers modal */
+}
+
+.modal {
+  width: min(560px,100%); /* Limits modal width */
+  max-height: 90vh; /* Limits modal height to viewport */
+  overflow: auto; /* Allows modal content to scroll */
+  background: var(--paper); /* Applies modal background */
+  border-radius: 22px; /* Rounds modal corners */
+  padding: 28px; /* Adds internal modal spacing */
+  box-shadow: var(--shadow); /* Adds modal shadow */
+}
+
+.modal-head {
+  display: flex; /* Places modal title and close button in a row */
+  justify-content: space-between; /* Separates title and button */
+  align-items: center; /* Vertically centers modal header */
+}
+
+.modal h2 {
+  font: 700 2rem var(--serif); /* Styles modal heading */
+  margin: 0; /* Removes default heading margin */
+}
+
+.modal-intro {
+  color: var(--muted); /* Applies muted introductory text */
+  font-size: .86rem; /* Sets introduction text size */
+  line-height: 1.6; /* Improves readability */
+}
+
+.checkout-form {
+  display: grid; /* Uses grid for form layout */
+  grid-template-columns: 1fr 1fr; /* Creates two form columns */
+  gap: 13px; /* Adds spacing between fields */
+  margin-top: 20px; /* Adds space above form */
+}
+
+.field {
+  display: flex; /* Uses flex layout for form field */
+  flex-direction: column; /* Stacks label and input */
+  gap: 6px; /* Adds space between label and input */
+}
+
+.field.full {
+  grid-column: 1/-1; /* Makes selected fields span full width */
+}
+
+.field label {
+  font-size: .76rem; /* Sets form label size */
+  font-weight: 700; /* Makes labels bold */
+}
+
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid var(--line); /* Adds input border */
+  border-radius: 10px; /* Rounds form field corners */
+  padding: 12px; /* Adds internal field spacing */
+  background: white; /* Applies white field background */
+  outline: none; /* Removes default browser outline */
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--berry); /* Highlights active form field */
+  box-shadow: 0 0 0 3px rgba(168,62,91,.1); /* Adds focus ring */
+}
+
+.checkout-total {
+  display: flex; /* Places checkout label and amount in a row */
+  justify-content: space-between; /* Separates label and amount */
+  padding: 15px 0; /* Adds vertical spacing */
+  border-top: 1px solid var(--line); /* Adds divider */
+  margin-top: 17px; /* Adds spacing above total */
+  font-weight: 700; /* Makes total bold */
+}
+
+.checkout-form .button {
+  grid-column: 1/-1; /* Makes submit button span both columns */
+  width: 100%; /* Makes submit button fill form width */
+}
+
+.success-state {
+  text-align: center; /* Centers success message */
+  padding: 25px 8px; /* Adds internal success spacing */
+}
+
+.success-state .success-icon {
+  font-size: 3rem; /* Enlarges success icon */
+}
+
+.success-state h2 {
+  margin: 12px 0; /* Adds heading spacing */
+}
+
+.success-state p {
+  color: var(--muted); /* Applies muted success text */
+  line-height: 1.7; /* Improves success message readability */
+}
+
+
+/* =====================================================
+   17. TOAST NOTIFICATION
+   Small message that appears after user interactions.
+===================================================== */
+
+.toast {
+  position: fixed; /* Keeps notification attached to viewport */
+  left: 50%; /* Positions notification horizontally at center */
+  bottom: 25px; /* Positions notification above bottom edge */
+  z-index: 100; /* Places notification above all other elements */
+  transform: translate(-50%,20px); /* Centers and offsets notification */
+  opacity: 0; /* Hides notification initially */
+  pointer-events: none; /* Prevents interaction with hidden notification */
+  background: var(--ink); /* Applies dark notification background */
+  color: white; /* Makes notification text white */
+  border-radius: 999px; /* Creates pill-shaped notification */
+  padding: 12px 19px; /* Adds internal notification spacing */
+  font-size: .82rem; /* Sets notification text size */
+  box-shadow: var(--shadow); /* Adds notification shadow */
+  transition: .25s; /* Animates notification appearance */
+}
+
+.toast.show {
+  opacity: 1; /* Makes notification visible */
+  transform: translate(-50%,0); /* Moves notification into position */
+}
+
+
+/* =====================================================
+   18. TABLET RESPONSIVE STYLES
+   Adjusts layouts for screens 900px and smaller.
+===================================================== */
+
+@media(max-width:900px) {
+
+  .nav-links {
+    gap: 15px; /* Reduces navigation spacing */
+  }
+
+  .hero {
+    gap: 25px; /* Reduces hero column spacing */
+  }
+
+  .hero-visual {
+    min-height: 420px; /* Reduces hero image height */
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2,1fr); /* Changes products to two columns */
+  }
+
+  .story-copy {
+    padding: 35px; /* Reduces story text spacing */
+  }
+}
+
+
+/* =====================================================
+   19. MOBILE RESPONSIVE STYLES
+   Adjusts layouts for screens 680px and smaller.
+===================================================== */
+
+@media(max-width:680px) {
+
+  .nav-wrap {
+    padding: 13px 18px; /* Reduces mobile navigation spacing */
+  }
+
+  .brand {
+    min-width: 0; /* Allows brand area to shrink */
+  }
+
+  .nav-links {
+    display: none; /* Hides navigation links by default */
+    position: absolute; /* Positions mobile menu below header */
+    top: 100%; /* Places menu directly beneath header */
+    left: 0; /* Aligns menu to left edge */
+    right: 0; /* Extends menu to right edge */
+    background: var(--paper); /* Applies menu background */
+    padding: 18px 24px 23px; /* Adds menu spacing */
+    flex-direction: column; /* Stacks navigation links vertically */
+    align-items: flex-start; /* Aligns links to the left */
+    border-bottom: 1px solid var(--line); /* Adds menu bottom border */
+  }
+
+  .nav-links.open {
+    display: flex; /* Displays mobile menu when activated */
+  }
+
+  .menu-toggle {
+    display: block; /* Displays mobile menu button */
+  }
+
+  .bag-button {
+    padding: 9px 12px; /* Reduces shopping button spacing */
+  }
+
+  .hero {
+    grid-template-columns: 1fr; /* Stacks hero text and image */
+    padding: 45px 20px 55px; /* Reduces hero spacing */
+  }
+
+  .hero h1 {
+    font-size: 3.55rem; /* Sets mobile heading size */
+  }
+
+  .hero-visual {
+    min-height: 370px; /* Reduces mobile image height */
+  }
+
+  .hero-photo {
+    inset: 0 6% 5% 0; /* Adjusts mobile image positioning */
+  }
+
+  .hero-sticker {
+    width: 105px; /* Reduces sticker width */
+    height: 105px; /* Reduces sticker height */
+    font-size: .8rem; /* Reduces sticker text size */
+  }
+
+  .section {
+    padding: 65px 20px; /* Reduces mobile section spacing */
+  }
+
+  .product-grid {
+    gap: 13px; /* Reduces product card spacing */
+  }
+
+  .product-image {
+    height: 160px; /* Reduces mobile product image height */
+  }
+
+  .product-info {
+    padding: 13px; /* Reduces product card spacing */
+  }
+
+  .product-info h3 {
+    font-size: 1.05rem; /* Reduces mobile product heading size */
+  }
+
+  .product-info p {
+    font-size: .75rem; /* Reduces mobile description size */
+  }
+
+  .story-band {
+    grid-template-columns: 1fr; /* Stacks story image and text */
+    margin: 55px 16px; /* Reduces story section margins */
+  }
+
+  .story-image {
+    min-height: 260px; /* Reduces story image height */
+  }
+
+  .story-copy {
+    padding: 30px; /* Reduces story text padding */
+  }
+
+  .gallery-stage {
+    height: 390px; /* Reduces mobile slideshow height */
+  }
+
+  .gallery-overlay {
+    align-items: end; /* Keeps caption content aligned to bottom */
+  }
+
+  .gallery-overlay h3 {
+    font-size: 1.5rem; /* Reduces mobile slideshow heading size */
+  }
+
+  .perks {
+    grid-template-columns: 1fr; /* Stacks benefit cards vertically */
+  }
+
+  .newsletter-form {
+    flex-direction: column; /* Stacks newsletter input and button */
+  }
+
+  .newsletter-form button {
+    padding: 13px; /* Adds mobile button spacing */
+  }
+
+  .checkout-form {
+    grid-template-columns: 1fr; /* Stacks checkout fields */
+  }
+
+  .field.full {
+    grid-column: auto; /* Resets full-width field positioning */
+  }
+
+  .checkout-form .button {
+    grid-column: auto; /* Resets submit button positioning */
+  }
+}
+
+
+/* =====================================================
+   20. ACCESSIBILITY / REDUCED MOTION
+   Respects visitors who prefer less animation.
+===================================================== */
+
+@media(prefers-reduced-motion:reduce) {
+
+  html {
+    scroll-behavior: auto; /* Disables smooth scrolling */
+  }
+
+  *,
+  *:before,
+  *:after {
+    transition: none !important; /* Removes transitions */
+    animation: none !important; /* Removes animations */
+  }
+}

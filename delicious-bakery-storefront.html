@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8ef">
+<title>Delicious Bakery | A Little Something Sweet</title>
+<link rel="stylesheet" href="../">
+
+
+</head>
+<body>
+<div class="announcement">A little sweetness goes a long way · Free local pickup on orders over $35</div>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="#home" aria-label="Delicious Bakery home"><span class="brand-mark">✿</span><span class="brand-name">Delicious Bakery<small>Freshly made with love</small></span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#menu">Our menu</a><a href="#story">Our story</a><a href="#gallery">Sweet moments</a>
+    </nav>
+    <div class="nav-actions"><button class="bag-button" id="openCart" aria-label="Open shopping bag">Bag <span id="bagCount">0</span></button><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <span class="eyebrow">A neighborhood bakery with a little magic</span>
+    <h1>Made to be <em>shared.</em></h1>
+    <p class="hero-copy">From celebration cakes to just-because cookies, every bite is a little reminder that life's sweetest moments deserve something special.</p>
+    <div class="hero-actions"><a class="button" href="#menu">Shop the menu <span>↗</span></a><a class="button secondary" href="#story">Meet the bakery</a></div>
+    <div class="hero-note"><div class="avatar-stack"><span>♡</span><span>✿</span><span>☺</span></div><span>Baked fresh daily. Made for your happy place.</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85" alt="Beautiful layered celebration cake with frosting"></div>
+    <div class="hero-sticker">A little<br>slice of<br>happiness ✿</div>
+    <div class="hero-caption"><strong>Sweet things are happening.</strong><span>Find your new favorite treat.</span></div>
+  </div>
+</section>
+
+<div class="marquee"><div class="marquee-track"><span>Fresh from our ovens <b>✳</b> Made with love <b>✳</b> Save room for dessert <b>✳</b> Sweeten your day <b>✳</b> Fresh from our ovens <b>✳</b></span></div></div>
+
+<section class="section menu-section" id="menu">
+  <div class="menu-inner">
+    <div class="section-heading"><span class="eyebrow">The good stuff</span><h2>Find your sweet spot.</h2><p>Little treats, big celebrations, and everything delicious in between. Pick a favorite and add it to your bag.</p></div>
+    <div class="category-tabs" role="group" aria-label="Filter menu">
+      <button class="category-tab active" data-filter="all">Everything</button><button class="category-tab" data-filter="cakes">Cakes</button><button class="category-tab" data-filter="cookies">Cookies</button><button class="category-tab" data-filter="cupcakes">Cupcakes</button><button class="category-tab" data-filter="pastries">Pastries</button>
+    </div>
+    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="story-band" id="story">
+  <div class="story-image"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=85" alt="Fresh pastries displayed in a welcoming bakery"></div>
+  <div class="story-copy"><span class="eyebrow">A little about us</span><h2>Good days start with good butter.</h2><p>Delicious Bakery is a fictional neighborhood bake shop built around one simple idea: the best memories are often made around the table. We make familiar favorites with playful details, generous frosting, and plenty of heart.</p><p>Whether you're celebrating a big day or making an ordinary Tuesday feel special, there's always room for one more treat.</p><a class="button secondary" href="#gallery">Come take a peek</a></div>
+</section>
+
+<section class="section gallery-section" id="gallery">
+  <div class="gallery-inner">
+    <div class="section-heading"><span class="eyebrow">A feast for the eyes</span><h2>Sweet moments, on repeat.</h2><p>Freshly frosted, freshly baked, and best enjoyed together. Take a little look around our bakery world.</p></div>
+    <div class="gallery-stage">
+      <img id="galleryImage" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1500&q=85" alt="A beautifully decorated cake">
+      <div class="gallery-overlay"><div><h3 id="galleryTitle">Made for the big moments</h3><p id="galleryDescription">A cake worth gathering around.</p></div><div class="gallery-controls"><button class="circle-button" id="prevSlide" aria-label="Previous slide">←</button><button class="circle-button" id="nextSlide" aria-label="Next slide">→</button></div></div>
+    </div>
+    <div class="gallery-dots" id="galleryDots" aria-label="Choose gallery slide"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><span class="eyebrow">The delicious details</span><h2>Made for your kind of day.</h2><p>From the first click to the last crumb, we want every part of your bakery visit to feel lovely.</p></div>
+  <div class="perks">
+    <article class="perk"><div class="perk-icon">🥐</div><h3>Freshly baked</h3><p>Our pretend ovens are always busy making the classics you love and new favorites to discover.</p></article>
+    <article class="perk"><div class="perk-icon">🎂</div><h3>Celebrate anything</h3><p>Birthdays, little wins, Tuesday afternoons—every occasion deserves a sweet moment.</p></article>
+    <article class="perk"><div class="perk-icon">♡</div><h3>Made with care</h3><p>Thoughtful details, joyful flavors, and a whole lot of love in every imaginary batch.</p></article>
+  </div>
+</section>
+
+<section class="newsletter"><h2>Let's make life a little sweeter.</h2><p>Join our pretend pastry-loving club for bakery news and fresh-from-the-oven inspiration.</p><form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email address" aria-label="Email address" required><button type="submit">Count me in</button></form></section>
+</main>
+
+<footer><div class="footer-inner"><div><div class="footer-brand">Delicious Bakery ✿</div><p>Sweet treats. Happy hearts. A little something for everyone.</p></div><div class="footer-links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="mailto:hello@example.com">Contact</a></div></div><div class="copyright">© 2026 Delicious Bakery · A fictional storefront concept created for a portfolio demonstration.</div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer-head"><h2>Your sweet bag <span>♡</span></h2><button class="close-button" id="closeCart" aria-label="Close shopping bag">×</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty-cart"><div class="empty-icon">🧁</div><h3>Your bag is waiting</h3><p>Add a little sweetness to your day.</p></div></div>
+  <div class="cart-foot"><div class="subtotal"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div><small>Pickup and taxes are calculated at checkout in this demo.</small><button class="button" id="checkoutButton">Continue to checkout →</button></div>
+</aside>
+
+<div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal" id="checkoutContent">
+    <div class="modal-head"><h2 id="checkoutTitle">Make it yours.</h2><button class="close-button" id="closeCheckout" aria-label="Close checkout">×</button></div>
+    <p class="modal-intro">Almost there! Add your pickup details to place this sample order.</p>
+    <form class="checkout-form" id="checkoutForm">
+      <div class="field"><label for="customerName">Your name</label><input id="customerName" name="name" autocomplete="name" required placeholder="Name"></div>
+      <div class="field"><label for="customerEmail">Email address</label><input id="customerEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="pickupDate">Pickup date</label><input id="pickupDate" name="date" type="date" required></div>
+      <div class="field"><label for="pickupTime">Pickup time</label><select id="pickupTime" name="time" required><option value="">Choose a time</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option></select></div>
+      <div class="field full"><label for="orderNotes">Special instructions (optional)</label><textarea id="orderNotes" name="notes" rows="2" placeholder="A note for the bakery..."></textarea></div>
+      <div class="field full"><label><input type="checkbox" required style="width:auto;margin-right:7px"> I understand this is a portfolio demo, not a real purchase.</label></div>
+      <div class="checkout-total"><span>Order total</span><span id="checkoutTotal">$0.00</span></div>
+      <button class="button" type="submit">Place sample order →</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="bakeryscript.js">
+
+</script>
+</body>
+</html>
